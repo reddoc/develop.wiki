@@ -1,0 +1,1 @@
+Add comments and documentation for supporting Red on the HAIKU Operating System.
