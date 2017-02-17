@@ -1,2 +1,4 @@
 Add comments and documentation 
-Maintain and Expand Red support for LINUX Operating System.
+to Maintain and Expand Red support for LINUX Operating System.
+
+Add documentation for GTK3.
