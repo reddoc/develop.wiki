@@ -1,0 +1,1 @@
+Document the global working of the Red programming language.
