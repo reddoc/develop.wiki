@@ -1,0 +1,1 @@
+Describe the LibRed functionality embedded in Red.
