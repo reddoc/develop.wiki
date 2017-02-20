@@ -33,7 +33,7 @@ Now we can call countstars directly like this:
 
     countstars 3
 
-but countmoons does not work, countmoons has to be called like
+but countmoons does not work this way, countmoons has to be called like
   
     universe/countmoons 3
 
