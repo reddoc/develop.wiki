@@ -30,6 +30,7 @@ Pekr explains:
     ]
 
 Now we can call countstars directly like this:
+
     countstars 3
 
 but countmoons does not work, countmoons has to be called like
