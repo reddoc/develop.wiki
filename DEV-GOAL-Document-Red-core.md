@@ -2,7 +2,7 @@
 
 At this moment Red is not selfhosted, but dependent on a Rebol/Core executable. The main Red sources are therefore Rebol scripts. The Red source code starts in red.r
 
-## The start: script red.r (374 lines, jan 2014)
+## The start: script red.r (740 lines, feb 2017)
 
 Every Red source file starts with a Red header, a Red/System file equally starts with a Red/System header. The sources to compile Red scripts are Rebol script so these have a REBOL header. 
 We skip the headers and what’s in them and move on to the code.
@@ -22,7 +22,7 @@ It defines do-cache as do load %file.r, load file.r into memory and run its cont
 ... (more to be added)
 
 Back to the mainline red.r
-After the encap check red.r checks if the context called red is defined and if it is at least an object.
+After the encap check, red.r checks if the context called red is defined and if it is at least an object.
 If not the compiler script compiler.r is run to create the red context.
 ... (more to be added)
 
@@ -36,8 +36,23 @@ Back to the mainline red.r
 After the encap check red.r checks if the context called red is defined and if it is at least an object.
 If not the compiler script compiler.r is run to create the red context.
 
-Next the red.r script creates the redc context. When a context is created the first executable code found is executed. 
-In this case the function main within this context will be run.
+### Redc context
+Next, the red.r script creates the redc context. This is the Red Compiler context. 
+When a context is created, the first executable code found is executed. 
+In this case the function 'main' within this context will be run, at this moment this function can be found on line 704.
 ... (more to be added)
 
 As a last step red.r calls the second step in compilation, the compilation of the generated Red/System code.
+
+    result: compile src opts
+
+You can see after this there is a 
+
+    set 'rc func [cmd [file! string! block!]][
+		fail-try "Driver" [redc/main/with reform cmd]
+		()	       
+
+( For explanation of this use of 'SET see EXPLANATION: SET document )
+
+
+
