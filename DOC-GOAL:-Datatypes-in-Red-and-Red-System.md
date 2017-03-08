@@ -1,7 +1,7 @@
-# Datatypes
+# Datatypes in Red and Red/System
 
 What datatypes are supported and how does Red organize the support for a datatype?
-Datatypes in Red and Red/System.
+
 
 ## Where do some datatypes come from?
 
