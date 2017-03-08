@@ -6,8 +6,8 @@ Datatypes in Red and Red/System.
 ## Where do some datatypes come from?
 
 ### %system\runtime\common.reds
-===========================
-#define zero? 		  [0 =]
+
+`#define zero? 		  [0 =]
 #define positive?	  [0 < ]				;-- space required after the lesser-than symbol
 #define negative?	  [0 > ]
 #define negate		  [0 -]
@@ -77,10 +77,11 @@ typed-float!: alias struct! [
 	type	 [integer!]	
 	value	 [float!]
 ]
+`
 
 ### %runtime\allocator.reds
 
-#define _512KB				524288
+`#define _512KB				524288
 #define _1MB				1048576
 #define _2MB				2097152
 #define _16MB				16777216
@@ -205,10 +206,11 @@ memory: declare struct! [					; TBD: instanciate this structure per OS thread
 	s-max	 [integer!]						;-- max size for new series frames		(1)
 	b-head	 [big-frame!]					;-- head of big frames list
 ]
+`
 
 ### %runtime\datatypes\structures.reds
 
-#define red-value!	cell!
+`#define red-value!	cell!
 
 red-datatype!: alias struct! [
 	header 	[integer!]								;-- cell header
@@ -491,6 +493,6 @@ red-image!: alias struct! [
 	node	[node!]									;-- internal buffer or platform-specific handle
 	size	[integer!]								;-- pair of size
 ]
-
+`
 
 #
