@@ -8,7 +8,7 @@ What datatypes are supported and how does Red organize the support for a datatyp
 ### %system\runtime\common.reds
 
     #define zero? 		  [0 =]
-    #define positive?	  [0 < ]				;-- space required after the lesser-than symbol
+    #define positive?	  [0 < ]				;-- space required after the less-than symbol
     #define negative?	  [0 > ]
     #define negate		  [0 -]
     #define null?		  [null =]
