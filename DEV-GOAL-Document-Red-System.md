@@ -36,6 +36,48 @@ So the other scripts in the system directory are:
 * linker.r
 * loader.r
 
+We will rivisit these as we pass along them.
 
+Almost at the bottom of %red.r is
+
+    redc/fail-try "Driver" [redc/main]
+
+This fail-try function is a construction to get information back when the function that is performed somhow fails. Just like it says ;-)
+
+So here the main function from the previously defined context with the name redc is performed.
+
+This main function checks if the passed command is valid and then calls the compiler function
+
+    result: compile src opts
+
+(Well there is also some code catching the libRed here but for simplicity and getting up to speed we skip that here)
+
+Because this code is inside the redc context the redc/ we saw before is not used here.
+
+The compile function checks if the source is a Red source or a Red/System source.
+
+In case of a Red/System source, the first compilation step, creating Red/System code from the Red code can obviously be skipped.
+
+In this part we directly head to the compiling of Red/System source code.
+
+	;--- 2nd pass: Red/System compiler ---
+
+Here the directory is changed to the Red/System folder
+
+    unless encap? [change-dir %system/]
+
+And now depending if the source is a Red/System source it will be compiled, but when it was coming from Red, of course the result of the first compilation step should be used and not the original Red source.
+
+In the end of this process the directory will be changed back one level up again. Unfortunately if some error is encountered this step is not performed.
+
+So the function now called is in context system-dialect. This context is created inside the compiler.r from /system/ folder, the Red/System compiler
+
+    system-dialect: make-profilable context [...]
+
+For explanation of make-profilable see the explanation document for this.
+
+So now we have entered Red/System country!
+
+Next to add the description of the R/S compiler.
 
  
