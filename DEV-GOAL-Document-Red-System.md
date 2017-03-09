@@ -29,6 +29,8 @@ Former startpoint of Red/System compilation is the rsc.r script. But this script
 
 Compilation must now start with %red.r too.
 
+This wiki now includes the original article about the inner workings of the Red/System compiler from the red-lang blog too, [Red/System Compiler overview](https://github.com/reddoc/develop/wiki/Red-System-compiler-overview)
+
 So the other scripts in the system directory are:
 * compiler.r
 * config.r
@@ -36,13 +38,13 @@ So the other scripts in the system directory are:
 * linker.r
 * loader.r
 
-We will rivisit these as we pass along them.
+We will revisit these as we pass along them.
 
 Almost at the bottom of %red.r is
 
     redc/fail-try "Driver" [redc/main]
 
-This fail-try function is a construction to get information back when the function that is performed somhow fails. Just like it says ;-)
+This fail-try function is a construction to get information back when the function that is performed somehow fails. Just like it says ;-)
 
 So here the main function from the previously defined context with the name redc is performed.
 
