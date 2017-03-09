@@ -11,25 +11,25 @@ As requested by several users, I am giving a little more insights on the Red/Sys
 Current Red/System source tree:
 
     red-system/
-     %compiler.r        ; Main compiler code, loads everything else
-     %emitter.r         ; Target code emitter abstract layer
-     %linker.r          ; Format files loader
-     %rsc.r             ; Compiler's front-end for standalone usage
+        %compiler.r        ; Main compiler code, loads everything else
+        %emitter.r         ; Target code emitter abstract layer
+        %linker.r          ; Format files loader
+        %rsc.r             ; Compiler's front-end for standalone usage
 
-     formats/               ; Contains all supported executable formats
-     %PE.r              ; Windows PE/COFF file format emitter
-     %ELF.r             ; UNIX ELF file format emitter
+    formats/               ; Contains all supported executable formats
+        %PE.r              ; Windows PE/COFF file format emitter
+        %ELF.r             ; UNIX ELF file format emitter
 
     library/               ; Third-party libraries
 
     runtime/               ; Contains all runtime definitions
-     %common.reds       ; Cross-platform definitions
-     %win32.r           ; Windows-specific bindings
-     %linux.r           ; Linux-specific bindings
+        %common.reds       ; Cross-platform definitions
+        %win32.r           ; Windows-specific bindings
+        %linux.r           ; Linux-specific bindings
 
     targets/               ; Contains target execution unit code emitters
-     %target-class.r    ; Base utility class for emitters
-     %IA32.r            ; Intel IA32 code emitter
+        %target-class.r    ; Base utility class for emitters
+        %IA32.r            ; Intel IA32 code emitter
 
     tests/                 ; Unit tests
 
@@ -39,19 +39,19 @@ Once the compiler code is loaded in memory, the objects hierarchy looks like:
     system/words/          ; global REBOL context
 
     system-dialect/        ; main object
-     loader/            ; preprocessor object
-         process        ; preprocessor entry point function
-     compiler/          ; compiler object
-         compile        ; compiler entry point function
+        loader/            ; preprocessor object
+            process        ; preprocessor entry point function
+        compiler/          ; compiler object
+            compile        ; compiler entry point function
 
     emitter/               ; code emitter object
-      compiler/         ; short-cut reference to compiler object
-      target/           ; reference the target code emitter object
-          compiler/     ; short-cut reference to compiler object
+         compiler/         ; short-cut reference to compiler object
+         target/           ; reference the target code emitter object
+             compiler/     ; short-cut reference to compiler object
 
     linker/                ; executable file emitter
-     PE/                ; Windows PE/COFF format emitter object
-     ELF/               ; UNIX ELF format emitter object
+        PE/                ; Windows PE/COFF format emitter object
+        ELF/               ; UNIX ELF format emitter object
 
 
 Note: the linker file formats are currently statically loaded, this will be probably changed to a dynamic loading model.
@@ -60,21 +60,22 @@ Note: the linker file formats are currently statically loaded, this will be prob
 
 The compilation is a process that goes through several phases to transform a textual source code to an executable file. Here is an overview of the process:
 
+![Illustration of the compile process](https://github.com/reddoc/develop/blob/master/images/compilation-process.png)
 
 ### 1) Source loading
 
 This is a preparatory phase that would convert the text source code to its memory representation (close to an AST). This is achieved in 3 steps:
 
-    source is preprocessed in its text form to make the syntax REBOL-compatible
-    source is converted to a tree of nested blocks using the REBOL's LOAD function
-    source is postprocessed to interpret some compiler directives (like #include and #define)
+1 source is preprocessed in its text form to make the syntax REBOL-compatible
+1 source is converted to a tree of nested blocks using the REBOL's LOAD function
+1 source is postprocessed to interpret some compiler directives (like #include and #define)
 
 ### 2) Compilation
 
 The compiler walks through the source tree using a recursive descent parser. It attempts to match keywords and values with its internal rules and emits:
 
-    the corresponding machine code in the code buffer
-    the global variables and complex data (c-string! and struct! literals) in the data buffer
+2 the corresponding machine code in the code buffer
+2 the global variables and complex data (c-string! and struct! literals) in the data buffer
 
 The internal entry point function for the compilation is compiler/comp-dialect. All the compiler/comp-* functions are used to recursively analyze the source code and each one matches a specific semantic rule (or set of rules) from the Red/System language specification.
 
@@ -89,10 +90,9 @@ As you know, a Red/System program entry point is at the beginning of the source 
 
 The results of the compilation process are:
 
-    a global symbol table
-    a machine code buffer
-    a global data buffer
-    a list of functions from external libraries (usually these are OS API mappings)
+* a global symbol table
+* a global data buffer
+* a list of functions from external libraries (usually these are OS API mappings)
 
 The compiler is able to process one or several source files this way before entering the linking phase.
 
