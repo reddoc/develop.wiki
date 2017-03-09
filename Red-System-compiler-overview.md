@@ -66,16 +66,16 @@ The compilation is a process that goes through several phases to transform a tex
 
 This is a preparatory phase that would convert the text source code to its memory representation (close to an AST). This is achieved in 3 steps:
 
-1 source is preprocessed in its text form to make the syntax REBOL-compatible
-1 source is converted to a tree of nested blocks using the REBOL's LOAD function
-1 source is postprocessed to interpret some compiler directives (like #include and #define)
+    1 source is preprocessed in its text form to make the syntax REBOL-compatible
+    1 source is converted to a tree of nested blocks using the REBOL's LOAD function
+    1 source is postprocessed to interpret some compiler directives (like #include and #define)
 
 ### 2) Compilation
 
 The compiler walks through the source tree using a recursive descent parser. It attempts to match keywords and values with its internal rules and emits:
 
-2 the corresponding machine code in the code buffer
-2 the global variables and complex data (c-string! and struct! literals) in the data buffer
+    2 the corresponding machine code in the code buffer
+    2 the global variables and complex data (c-string! and struct! literals) in the data buffer
 
 The internal entry point function for the compilation is compiler/comp-dialect. All the compiler/comp-* functions are used to recursively analyze the source code and each one matches a specific semantic rule (or set of rules) from the Red/System language specification.
 
