@@ -1,8 +1,8 @@
 # Red/System compiler overview
 
-* This document is copied from the red-lang blog article http://www.red-lang.org/2011/05/redsystem-compiler-overview.html *
+*This document is copied from the red-lang blog article [Red/System Compiler overview](http://www.red-lang.org/2011/05/redsystem-compiler-overview.html)*
 
-** May 14, 2011 **
+**May 14, 2011**
 
 ## Source Navigation
 
