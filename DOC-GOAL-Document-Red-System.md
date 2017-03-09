@@ -1,7 +1,9 @@
 # Document the workings of Red/System.
 
-The Red/System documentation for how the Red/System language is to be used is very good.
-It can be found via the red-lang.org homepage on the documentation page.
+The [Red/System documentation for how the Red/System language is to be used](http://static.red-lang.org/red-system-specs-light.html) is very good.
+You can also always find it from the red-lang.org homepage on the [red-lang Documentation page](http://www.red-lang.org/p/documentation.html) there are more useful links there as well.
+
+This wiki now includes the original article about the inner workings of the Red/System compiler from the red-lang blog too, [Red/System Compiler overview](https://github.com/reddoc/develop/wiki/Red-System-compiler-overview)
 
 This is to describe 
 
@@ -28,8 +30,6 @@ Because Red is not yet bootstrapped, the toolchain of Red/System also consists o
 Former startpoint of Red/System compilation is the rsc.r script. But this script now has been deprecated and only kept for convenient integration in other REBOL apps. 
 
 Compilation must now start with %red.r too.
-
-This wiki now includes the original article about the inner workings of the Red/System compiler from the red-lang blog too, [Red/System Compiler overview](https://github.com/reddoc/develop/wiki/Red-System-compiler-overview)
 
 So the other scripts in the system directory are:
 * compiler.r
