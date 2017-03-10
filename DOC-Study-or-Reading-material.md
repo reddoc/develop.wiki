@@ -15,3 +15,10 @@ Here is a list of references that might be helpful.
 ### [Wikipedia on ELF](https://en.wikipedia.org/wiki/Executable_and_Linkable_Format)
 * Extensive information on the ELF format
 
+### [Wikipedia on macOS (Mach-O)](https://en.wikipedia.org/wiki/Mach-O)
+* Comprehensive information on Mach-O format
+
+### [Nextstep documentation on Mach-O](http://www.cilinder.be/docs/next/NeXTStep/3.3/nd/DevTools/14_MachO/MachO.htmld/index.html)
+* Also saved locally
+
+
