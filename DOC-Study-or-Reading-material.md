@@ -12,5 +12,6 @@ Here is a list of references that might be helpful.
 
 [This book as PDF file 2,1 MB](https://upload.wikimedia.org/wikipedia/commons/5/53/X86_Disassembly.pdf)
 
+### [Wikipedia on ELF](https://en.wikipedia.org/wiki/Executable_and_Linkable_Format)
+* Extensive information on the ELF format
 
-  
