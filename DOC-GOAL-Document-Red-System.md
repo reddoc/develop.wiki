@@ -70,7 +70,7 @@ Here the directory is changed to the Red/System folder
 
 And now depending if the source is a Red/System source it will be compiled, but when it was coming from Red, of course the result of the first compilation step should be used and not the original Red source.
 
-In the end of this process the directory will be changed back one level up again. Unfortunately if some error is encountered this step is not performed.
+At the end of this process the directory will be changed back one level up again. Unfortunately if some error is encountered this step is not performed, leaving to correct this to the user. Sometimes after a compilation error has occurred it is best to end the session and start a new one.
 
 So the function now called is in context system-dialect. This context is created inside the compiler.r from /system/ folder, the Red/System compiler
 
@@ -80,6 +80,20 @@ For explanation of make-profilable see the explanation document for this.
 
 So now we have entered Red/System country!
 
-Next to add the description of the R/S compiler.
+But how does the compile continue now? 
+
+One of the first things the compile function does is call the emitter/init function from the emitter.r file. 
+
+    emitter/init opts/link? job
+
+In the emitter/init function it says
+
+    path: pick [%system/targets/ %targets/] encap?
+    target: do-cache rejoin [path job/target %.r]
+ 
+This “does” (i.e. includes) the file %IA-32.r or %ARM.r depending on the value of job/target.
+ 
+Thereby, all function calls inside %emitter.r which are like <target/emit-something> are now going to the right functions for code generation, as it should be.
+
 
  
