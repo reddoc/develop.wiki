@@ -46,7 +46,7 @@ each other.
 ### Answer: 
 In int-to-bin.r in system/utils a function to-bin32 is defined like this.
 
-# Diverse Questions
+# Miscellaneous Questions
 
 ## to
 
@@ -66,6 +66,11 @@ I saw some typo's in the docs, shall I fix them?
 ### Answer: 
 (By Peter W.A. Wood) I am in the process of updating the Quick-Test documents so don't worry about any 
 typos just yet. There'll no doubt be plenty for you to find later :-)
+
+### Q: Why are functions in functions not supported in Red?
+
+### Answer:
+Having functions in functions (instead of in an object context) means that the nested functions will be rebuilt each time the outer function is called.
 
 # Red/System Notes:
 
