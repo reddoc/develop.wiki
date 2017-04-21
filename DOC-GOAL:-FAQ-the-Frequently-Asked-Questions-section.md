@@ -45,6 +45,7 @@ each other.
 ### Q: Why are some functions defined using "set 'fname" instead of "fname:"?
 ### Answer: 
 In int-to-bin.r in system/utils a function to-bin32 is defined like this.
+declaring the function using the set method makes it available in the global context, not only the context it is defined in.
 
 # Miscellaneous Questions
 
