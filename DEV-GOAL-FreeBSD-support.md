@@ -5,7 +5,8 @@ Goal: Maintain and Expand the support for the FreeBSD operating system.
 ## Situation 1:
 ### Cross Compilation to FreeBSD is broken.
 
-Compiling from Win to -FreeBSD results in a (pre-)compilation error message
+Compiling from Win to FreeBSD results in a (pre-)compilation error message
+
     Compiling to native code...
     *** Compilation Error: #export directive requires a library compilation mode
     *** in file: %start.reds
@@ -25,10 +26,10 @@ So I compiled using -dlib as well and that resulted
 
 but given the comment in start.reds
 
-		;; The FreeBSD libc expects these symbols to be present. They're usually provided by %crt1.o.
-		environ: as struct! [item [c-string!]] 0
-		__progname: as c-string! 0
-		#export [environ __progname]
+	;; The FreeBSD libc expects these symbols to be present. They're usually provided by %crt1.o.
+	environ: as struct! [item [c-string!]] 0
+	__progname: as c-string! 0
+	#export [environ __progname]
 
 we can easily see that it is just a 'hook' expected to be present by FreeBSD, it is not meant to become a complete library.
 
