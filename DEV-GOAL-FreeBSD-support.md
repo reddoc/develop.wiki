@@ -49,7 +49,8 @@ So in this case, what are the possible solutions?
 * Other suggestions?
 
 My preferred solution would be to save the job/type and change it and afterwards reset to what it was originally. This way only start.reds will have to be adapted. For this to work the job/type must be available in start.reds
-This is the first thing to check now.
 
+But wait a moment! This error is a precompiler error! So job/type will not be possible to set and reset in the code around the #export precompiler directive because those will be preproccessed?!
+Perhaps an extra precompiler directive #setjobtype ?
 
 Keep in mind. Changes are preferred to be a) small b) consist of independend code, so merging will be as easy as possible.
