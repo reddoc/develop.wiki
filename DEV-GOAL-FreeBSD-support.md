@@ -5,6 +5,11 @@ Goal: Maintain and Expand the support for the FreeBSD operating system.
 ## Situation 1:
 ### Cross Compilation to FreeBSD is broken.
 
+The testscript to be compiled is called fbsd-hw.red and it only consists of two lines
+
+    Red []
+    print "Hello World!"
+
 Compiling from Win to FreeBSD results in a (pre-)compilation error message
 
     Compiling to native code...
@@ -53,4 +58,38 @@ My preferred solution would be to save the job/type and change it and afterwards
 But wait a moment! This error is a precompiler error! So job/type will not be possible to set and reset in the code around the #export precompiler directive because those will be preproccessed?!
 Perhaps an extra precompiler directive #setjobtype ?
 
-Keep in mind. Changes are preferred to be a) small b) consist of independend code, so merging will be as easy as possible.
+### First test
+The code in system/compiler.r in process-export is commented
+
+    ;			if job/type = 'exe [
+    ;				throw-error "#export directive requires a library compilation mode"
+    ;			]
+
+Then the testscript is compiled from the sources:
+
+    REBOL/View 2.7.8.3.1 1-Jan-2011
+    Copyright 2000-2011 REBOL Technologies.  All rights reserved.
+    REBOL is a trademark of REBOL Technologies. WWW.REBOL.COM
+    >> cd red-master
+    == %/C/../red-master/
+    >> do %red.r
+    == none
+    >> rc "-c -t FreeBSD %../script/fbsd-hw.red"
+    -=== Red Compiler 0.6.2 ===-
+    Compiling C:\..\script\fbsd-hw.red ...
+    ...compilation time : 1378 ms
+    Target: FreeBSD
+    Compiling to native code...
+    *** Compilation Error: undefined symbol: red/clipboard/read
+    *** in file: %environment/routines.red
+    *** in function: exec/read-clipboard
+    *** at line: 1
+    *** near: [clipboard/read]
+    >>
+
+So that would be the very next problem we'd have to tackle. Take things down step by step to see if we can get it to compile.
+
+_to be continued_
+
+### Keep in mind. 
+Changes are preferred to be a) small b) consist of independend code, so merging will be as easy as possible.
