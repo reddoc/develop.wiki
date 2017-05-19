@@ -208,6 +208,10 @@ Working name for now image-lumina.reds. Needed stub functions used in image.reds
 * encode
 * clone
 
+On second thought, that might not be true... the import is just a declaration of how to call a function from the library. As long as we do not actually use the functionality in our program, the compiled program will not try to call the routine from the library, right? So copying the line should work after all. 
+
+But in the long run there must be a specific file to suit the needs for FreeBSD, perhaps one especially for TrueOS/Lumina-desktop.
+
 _to be continued_
 
 ### Keep in mind. 
