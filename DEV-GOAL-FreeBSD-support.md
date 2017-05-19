@@ -170,6 +170,44 @@ So these probably should be expanded with not equal to FreeBSD as well, but bewa
 
 Ugly, yes. Will it work? ? Better to not include from boot.red? No, because we will miss the definitions we needed for compiling even though we actually do not use them for now.
 
+Another option is possibly just to keep everything and then we see the OS-image definition missing. The OS-image is coming for Windows from platform/image-gdiplus.reds and for MacOS it comes from platform/image-quartz.reds. These files are included from the runtime/red.reds file.
+
+	;--------------------------------------------
+	;-- Import OS dependent image functions
+	;-- load-image: func [								;-- return handle
+	;-- 	filename [c-string!]
+	;-- 	return:  [integer!]
+	;-- ]
+	;--------------------------------------------
+	#switch OS [
+		Windows  [#include %platform/image-gdiplus.reds]
+		Syllable []
+		MacOSX	 [#include %platform/image-quartz.reds]
+		FreeBSD  []
+		#default []
+	]
+
+In the end there obviously have to be definition files added for the missing operating systems. (As Syllable development has now been completely aborted, I suggest this target to be moved to the archives, keeping around for educational purposes).
+
+We might be able to escape for our compile goal with copying the line to include the quartz variant from MacOS? No because that would need some .framework files from macOSX to be present. So here we must make a temporary stub file. 
+
+Working name for now image-lumina.reds. Needed stub functions used in image.reds are
+
+* lock-bitmap
+* get-data
+* unlock-bitmap
+* make-image
+* set-pixel
+* get-pixel
+* height?
+* width?
+* resize
+* load-binary
+* load-image
+* delete
+* encode
+* clone
+
 _to be continued_
 
 ### Keep in mind. 
