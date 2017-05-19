@@ -99,6 +99,34 @@ Probably yes.
 So what is to be done here? As only getting the script to compile is the important part here, we can create a stub function for the time being. (I tried to find some documentation for clipboard, but the most implementations seem to be connected to the X windows system, and as I am interested more in TrueOS, based on FreeBSD, myself and that uses Lumina based on an own version of qt, I just suppose to me that is not relevant, so it will become a project of its own)
 
 For now create a stub is the next step..
+or first we just bluntly comment out the clipboard function definitions in environment/routines.red
+
+    ;-- Temporary definition --
+    ;read-clipboard: routine [][
+    ;	stack/set-last clipboard/read
+    ;]
+    ;write-clipboard: routine [data [string!]][
+    ;	logic/box clipboard/write as red-value! data
+    ;]
+
+That should solve this issue too. Let's test this!
+
+>> rc "-c -t FreeBSD %../script/fbsd-hw.red"
+    -=== Red Compiler 0.6.2 ===-
+    Compiling C:\..\script\fbsd-hw.red ...
+    ...compilation time : 1424 ms
+    Target: FreeBSD
+    Compiling to native code...
+    *** Compilation Error: invalid path value: image/encode
+    *** in file: %environment/codecs/png.red
+    *** in function: exec/ctx249~encode
+    *** at line: 1
+    *** near: [as cell! image/encode img where IMAGE_PNG]
+    >>
+
+Well do I suspect there is no png codec now?
+How many of these missing items will we encounter?
+
 
 _to be continued_
 
