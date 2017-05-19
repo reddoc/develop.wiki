@@ -89,6 +89,17 @@ Then the testscript is compiled from the sources:
 
 So that would be the very next problem we'd have to tackle. Take things down step by step to see if we can get it to compile.
 
+Okay, so we see an implemented version of clipboard for Windows and MacOSX in runtime/clipboard.reds
+For Linux and BSD the switch goes for #default which is left empty.
+
+__Must we conclude that compiling for Linux will also fail?__
+
+Probably yes.
+
+So what is to be done here? As only getting the script to compile is the important part here, we can create a stub function for the time being. (I tried to find some documentation for clipboard, but the most implementations seem to be connected to the X windows system, and as I am interested more in TrueOS, based on FreeBSD, myself and that uses Lumina based on an own version of qt, I just suppose to me that is not relevant, so it will become a project of its own)
+
+For now create a stub is the next step..
+
 _to be continued_
 
 ### Keep in mind. 
