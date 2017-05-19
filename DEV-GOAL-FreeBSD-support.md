@@ -111,7 +111,7 @@ or first we just bluntly comment out the clipboard function definitions in envir
 
 That should solve this issue too. Let's test this!
 
->> rc "-c -t FreeBSD %../script/fbsd-hw.red"
+    >> rc "-c -t FreeBSD %../script/fbsd-hw.red"
     -=== Red Compiler 0.6.2 ===-
     Compiling C:\..\script\fbsd-hw.red ...
     ...compilation time : 1424 ms
@@ -127,6 +127,48 @@ That should solve this issue too. Let's test this!
 Well do I suspect there is no png codec now?
 How many of these missing items will we encounter?
 
+Essentially we are processing all includes from boot.red here
+
+    if any [not config/dev-mode? config/libRedRT?][
+    	#include %environment/datatypes.red
+    	#include %environment/actions.red
+    	#include %environment/natives.red
+    	#include %environment/routines.red
+    	#include %environment/scalars.red
+    	#include %environment/colors.red
+    	#include %environment/functions.red
+    	#include %environment/system.red
+    	#include %environment/lexer.red
+    	#include %environment/operators.red
+    	#register-intrinsics
+    	#include %environment/codecs/png.red
+    	#include %environment/codecs/jpeg.red
+    	#include %environment/codecs/bmp.red
+    	#include %environment/codecs/gif.red
+    	#include %environment/reactivity.red				;-- requires SET intrinsic
+    	#include %utils/preprocessor.r
+    	;-- temporary code --
+    	#if not find [Windows MacOSX] config/OS [
+    		unset [event! image!]
+   	]
+
+We did the include routines.red before and now we are at the png.red, so we need to check the out the other codecs too! For they are likely to include the same kind of code there is in png.red
+
+    #if OS <> 'Linux [
+        stack/set-last as cell! image/encode img where IMAGE_PNG
+    ]
+
+(Also for decode function). And yes the other files jpeg.red, bmp.red, gif.red all have the same construction.
+
+So these probably should be expanded with not equal to FreeBSD as well, but beware of the special syntax of the #if being a compiler directive. A better way would be to make the image/encode path a valid path. This is a task for later. 
+
+    #if OS <> 'Linux [
+        #if OS <> 'FreeBSD [
+            stack/set-last as cell! image/encode img where IMAGE_GIF
+        ]
+    ]
+
+Ugly, yes. Will it work? ? Better to not include from boot.red? No, because we will miss the definitions we needed for compiling even though we actually do not use them for now.
 
 _to be continued_
 
