@@ -21,6 +21,7 @@ On the other hand the generated executable code will be build from the same set 
 
     * Knowing the differences between 32 and 64 bit code 
     * Knowing about the differences between Linux, FreeBSD, Haiku and others
+    * imagine / come up with the elegant solution mentioned above.
 
 ### Information
 
