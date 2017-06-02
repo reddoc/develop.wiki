@@ -14,7 +14,27 @@ So why then is it important to document this throwaway code? From the point of t
 
 In the meantime new enthousiast volunteers can use the docs to get up to speed and understanding to be able to contribute. Even when the transition to the real Red will be taken place after release 1.0.0 this is the code we all will be using to program and build extensions for.
 
-## Contribute to this WIki
+## Organisation of the Wiki
+
+There are three subcategories of documents in this Wiki. General information, DOC GOALS and DEV GOALS documents.
+
+### General information
+* home
+* General information
+
+### DOC GOALS
+
+Doc goals are documents that explain how certain existing features of the Red programming language are constructed. What features they offer, how they work and how they interact with the rest of the source.
+
+* 
+
+### DEV GOALS
+
+Dev goals are the place where documentation is gathered to support development of the particular feature.
+
+* 
+
+## Contribute to this Wiki
 
 If you want to contribute to this wiki, let me know and I'll add you to the contributors. All contributions are welcome, unless you want to talk about Rebol Virtual Machines. 
 Don't worry about typos or plain mistakes, malformed English words and so on, in your additions, these will be repaired in time. 
