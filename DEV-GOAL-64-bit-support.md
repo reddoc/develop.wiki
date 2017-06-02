@@ -32,13 +32,13 @@ In Linux 32 int 80h is calling the interrupt, in 64 bit there is an assembler co
 
 32 and 64 references
 
-    [asm references](http://ref.x86asm.net/#Implementations)
+* [asm references](http://ref.x86asm.net/#Implementations)
 
 Linux 64 bit
 
-    [Video Linux 64 bit](https://www.youtube.com/watch?v=mB79rNrpOhg)
+* [Video Linux 64 bit](https://www.youtube.com/watch?v=mB79rNrpOhg)
 
 Haiku
 
-    [Haiku syscall](https://www.haiku-os.org/documents/dev/system_calls/)
+* [Haiku syscall](https://www.haiku-os.org/documents/dev/system_calls/)
 
