@@ -4,6 +4,12 @@ To study how Red and Red/System work often requires some background knowledge.
 
 Here is a list of references that might be helpful.
 
+### General Information
+
+* [A college program on Operating Systems](http://rust-class.org/)
+* [Operating System Course Book](http://pages.cs.wisc.edu/~remzi/OSTEP/)
+
+
 ### [Wiki book X86_Disassembly](https://en.wikibooks.org/wiki/X86_Disassembly)
 * Windows PE and COFF format explained 
 * ELF format for Linux (POSIX) systems.
