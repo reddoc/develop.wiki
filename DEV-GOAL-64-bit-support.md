@@ -8,3 +8,37 @@ For 64-bit support in Red, you need:
  4.   64-bit executable file formats support.
 
 1 & 4 parts would be trashed once we start working on Red 2.0, so I'm not sure it is worth investing time into that right now. 2 could be partially implemented before 1.0. 3 requires significant changes in the runtime code, and an elegant solution to handle both 32 and 64-bit models within the same codebase.
+
+## Trashed?
+
+So far so good.
+
+Why would parts 1 and 4 need to be trashed? Well, because the code will be build and work together in a different way, so the code made will distract and confuse when making Red 2.0. 
+
+On the other hand the generated executable code will be build from the same set of assembler code and consist of the same bytecode. So knowing what these are is usefull at all times. 
+
+### Goals
+
+    * Knowing the differences between 32 and 64 bit code 
+    * Knowing about the differences between Linux, FreeBSD, Haiku and others
+
+### Information
+
+int 80h int stands for interrupt
+
+In Linux 32 int 80h is calling the interrupt, in 64 bit there is an assembler command syscall.
+
+### Interesting links
+
+32 and 64 references
+
+    [asm references](http://ref.x86asm.net/#Implementations)
+
+Linux 64 bit
+
+    [Video Linux 64 bit](https://www.youtube.com/watch?v=mB79rNrpOhg)
+
+Haiku
+
+    [Haiku syscall](https://www.haiku-os.org/documents/dev/system_calls/)
+
