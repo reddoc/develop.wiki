@@ -23,11 +23,17 @@ On the other hand the generated executable code will be build from the same set 
     * Knowing about the differences between Linux, FreeBSD, Haiku and others
     * imagine / come up with the elegant solution mentioned above.
 
-### Information
+### Interrupt information
 
-int 80h int stands for interrupt
+32 bit systems have 
 
-In Linux 32 int 80h is calling the interrupt, in 64 bit there is an assembler command syscall.
+    int 80h 
+
+Int stands for interrupt
+
+In Linux 32 int 80h is calling the interrupt, in 64 bit there is an assembler command 
+
+    syscall
 
 ### Interesting links
 
@@ -43,3 +49,11 @@ Haiku
 
 * [Haiku syscall](https://www.haiku-os.org/documents/dev/system_calls/)
 
+Hello World 64 bit
+
+https://thebrownnotebook.wordpress.com/2009/10/27/native-64-bit-hello-world-with-nasm-on-freebsd/
+
+# Nasm Yasm
+
+* [NASM](http://www.nasm.us/) 
+* [Yasm](http://yasm.tortall.net/)
