@@ -53,7 +53,11 @@ Hello World 64 bit
 
 https://thebrownnotebook.wordpress.com/2009/10/27/native-64-bit-hello-world-with-nasm-on-freebsd/
 
-# Nasm Yasm
+Blog on 64 bit assembler programming
+
+[Say hello to x64](http://0xax.blogspot.nl/2014/08/say-hello-to-x64-assembly-part-1.html)
+
+# Nasm, Netwide Assembler and Yasm 
 
 * [NASM](http://www.nasm.us/) 
-* [Yasm](http://yasm.tortall.net/)
+* [Yasm](http://yasm.tortall.net/) (It is free to think up your own acronym, I like Y is Yes and N is No)
