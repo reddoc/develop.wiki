@@ -52,6 +52,7 @@ Dev goals are the place where documentation is gathered to support development o
 * [DEV GOAL HAIKU Support](https://github.com/reddoc/develop/wiki/DEV-GOAL-HAIKU-support)
 * [DEV GOAL LINUX Support](https://github.com/reddoc/develop/wiki/DEV-GOAL-LINUX-Support)
 
+* [DEV GOAL JIT Compiling](https://github.com/reddoc/develop/wiki/DEV-GOAL-JIT-Compiling)
 
 ## Contribute to this Wiki
 
