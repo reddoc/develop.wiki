@@ -54,6 +54,8 @@ Dev goals are the place where documentation is gathered to support development o
 
 * [DEV GOAL JIT Compiling](https://github.com/reddoc/develop/wiki/DEV-GOAL-JIT-Compiling)
 
+A shared development repository can be found at [freered repo](https://github.com/freered/red) and also one at [altred repo](https://github.com/altred/red).
+
 ## Contribute to this Wiki
 
 If you want to contribute to this wiki, let me know and I'll add you to the contributors. All contributions are welcome, unless you want to talk about Rebol Virtual Machines. 
