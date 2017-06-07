@@ -3,8 +3,8 @@
 ## Documenting the Red toolchain
 These pages contain information to help in development of the [Red Programming language](http://www.red-lang.org/). 
 In the first place to document the inner structure of the programs that make the Red language and the Red/System language.
-And second place to aid in getting joining developers up to speed in grasping what is going on.
-As third selling point it is to join hands in some development of uncovered grounds. Perhaps even contributing to the official project.
+In second place it is to aid in getting joining developers up to speed in grasping what is going on.
+And in the third place it is to join hands in some development of uncovered grounds. Perhaps even contributing to the official project.
 
 This wiki is the continuation of the previous attempt to document the Red source code that was started at [RedDevDoc](https://github.com/iArnold/reddevdoc) not all information that can be found there has found its way to this wiki.
 
