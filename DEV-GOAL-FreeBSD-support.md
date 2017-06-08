@@ -171,8 +171,8 @@ So these probably should be expanded with not equal to FreeBSD as well, but bewa
 Ugly, yes. Will it work? NO? Use #switch in such cases.
 
     #switch OS [
-        'Linux   []
-        'FreeBSD []
+        Linux   []                  ; in #switch it is not 'Linux like in the #if !!
+        FreeBSD []
         #default [
             stack/set-last as cell! image/encode img where IMAGE_GIF
         ]
@@ -222,9 +222,32 @@ On second thought, that might not be true... the import is just a declaration of
 
 But in the long run there must be a specific file to suit the needs for FreeBSD, perhaps one especially for TrueOS/Lumina-desktop.
 
-For now the solution is first to compile using the switch and worry later about creating the stub.
+For now the solution is first to compile using the #switch and worry later about creating the stub.
 
-_to be continued_
+And we finally get a result in the compile
+
+REBOL/View 2.7.8.3.1 1-Jan-2011
+    Copyright 2000-2011 REBOL Technologies.  All rights reserved.
+    REBOL is a trademark of REBOL Technologies. WWW.REBOL.COM
+    >> cd red-master
+    == %/C/../red-master/
+    >> do %red.r
+    == none
+    >> rc "-c -t FreeBSD %../script/fbsd-hw.red"
+    -=== Red Compiler 0.6.2 ===-
+    Compiling C:\..\script\fbsd-hw.red ...
+    ...compilation time : 1324 ms
+    Target: FreeBSD
+    Compiling to native code...
+    ...compilation time : 34740 ms
+    ...linking time     : 335 ms
+    ...output file size : 531580 bytes
+    ...output file      : C:\..\red-master\fbsd-hw
+    >>
+
+Now 'only' a test on FreeBSD is to be done! Probably the hardest part yet ;-)
+
+And on to the next challenge!
 
 ### Keep in mind. 
 Changes are preferred to be a) small b) consist of independend code, so merging will be as easy as possible.
