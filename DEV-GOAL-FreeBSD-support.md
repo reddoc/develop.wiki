@@ -222,7 +222,7 @@ On second thought, that might not be true... the import is just a declaration of
 
 But in the long run there must be a specific file to suit the needs for FreeBSD, perhaps one especially for TrueOS/Lumina-desktop.
 
-For now the solution is first to compilt using the switch and worry later about creating the stub.
+For now the solution is first to compile using the switch and worry later about creating the stub.
 
 _to be continued_
 
