@@ -247,6 +247,15 @@ REBOL/View 2.7.8.3.1 1-Jan-2011
 
 Now 'only' a test on FreeBSD is to be done! Probably the hardest part yet ;-)
 
+(I tested and it said:
+
+   ELF interpreter /usr/libexec/ld-elf.so.1 not found, error 8
+   Abort
+
+So too bad for now.)
+
+
+
 And on to the next challenge!
 
 ### Keep in mind. 
