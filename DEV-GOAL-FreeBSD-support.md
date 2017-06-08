@@ -168,7 +168,17 @@ So these probably should be expanded with not equal to FreeBSD as well, but bewa
         ]
     ]
 
-Ugly, yes. Will it work? ? Better to not include from boot.red? No, because we will miss the definitions we needed for compiling even though we actually do not use them for now.
+Ugly, yes. Will it work? NO? Use #switch in such cases.
+
+    #switch OS [
+        'Linux   []
+        'FreeBSD []
+        #default [
+            stack/set-last as cell! image/encode img where IMAGE_GIF
+        ]
+    ]
+
+So then better to not include from boot.red? No, because we will miss the definitions we needed for compiling even though we actually do not use them for now.
 
 Another option is possibly just to keep everything and then we see the OS-image definition missing. The OS-image is coming for Windows from platform/image-gdiplus.reds and for MacOS it comes from platform/image-quartz.reds. These files are included from the runtime/red.reds file.
 
@@ -211,6 +221,8 @@ Working name for now image-lumina.reds. Needed stub functions used in image.reds
 On second thought, that might not be true... the import is just a declaration of how to call a function from the library. As long as we do not actually use the functionality in our program, the compiled program will not try to call the routine from the library, right? So copying the line should work after all. 
 
 But in the long run there must be a specific file to suit the needs for FreeBSD, perhaps one especially for TrueOS/Lumina-desktop.
+
+For now the solution is first to compilt using the switch and worry later about creating the stub.
 
 _to be continued_
 
