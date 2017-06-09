@@ -247,14 +247,14 @@ REBOL/View 2.7.8.3.1 1-Jan-2011
 
 Now 'only' a test on FreeBSD is to be done! Probably the hardest part yet ;-)
 
-(I tested and it said:
+I tested on my VM and it said:
 
    ELF interpreter /usr/libexec/ld-elf.so.1 not found, error 8
    Abort
 
-So too bad for now.)
+This has to do with me installing a 64 bit version of TrueOS in my VM!
 
-
+So everybody now focus on 64 bit support for Red!! ;-)
 
 And on to the next challenge!
 
