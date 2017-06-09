@@ -226,7 +226,7 @@ For now the solution is first to compile using the #switch and worry later about
 
 And we finally get a result in the compile
 
-REBOL/View 2.7.8.3.1 1-Jan-2011
+    REBOL/View 2.7.8.3.1 1-Jan-2011
     Copyright 2000-2011 REBOL Technologies.  All rights reserved.
     REBOL is a trademark of REBOL Technologies. WWW.REBOL.COM
     >> cd red-master
@@ -254,7 +254,7 @@ I tested on my VM and it said:
 
 This has to do with me installing a 64 bit version of TrueOS in my VM!
 
-So everybody now focus on 64 bit support for Red!! ;-)
+Most users will nowadays choose to install a 64 bit OS on their system. Having 32 bit executables requires the user of the created programs to install 32 bit libraries on their systems. This is not always trivial or to be done by the avarage user. I would thus very welcome to create 64 bit executables from Red soon. So everybody now focus on 64 bit support for Red!! ;-)
 
 And on to the next challenge!
 
