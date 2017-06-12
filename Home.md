@@ -1,4 +1,6 @@
-# Welcome to the develop wiki!
+# Welcome to the Reddoc develop wiki!
+
+## Not the official Red language project.
 
 ## Documenting the Red toolchain
 These pages contain information to help in development of the [Red Programming language](http://www.red-lang.org/). 
@@ -67,8 +69,6 @@ Don't worry about typos or plain mistakes, malformed English words and so on, in
 PLEASE NOTE that these are not officially supported documents.
 
 This is a completely independent Wiki, with no relation to the Red development team at FullStack.
-
-So it is the wiki for the rest of us.
 
 All information is added in best intent for the language but no guaranty is given about the correctness of any information to be found in here.
 
