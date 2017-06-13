@@ -34,7 +34,7 @@ A copy of the blog article on the [Red/System Compiler](https://github.com/reddo
 Doc goals are documents that explain how certain existing features of the Red programming language are constructed. What features they offer, how they work and how they interact with the rest of the source.
 
 * [DOC GOAL Document Red/System](https://github.com/reddoc/develop/wiki/DOC-GOAL-Document-Red-System)
-* [DOC GOAL Document Red Core](https://github.com/reddoc/develop/wiki/DOC-GOAL-Document-Red-core)
+* [DOC GOAL Document Red Core](https://github.com/reddoc/develop/wiki/DOC-GOAL-Document-Red-core-Compiling)
 * [DOC GOAL Document Datatypes](https://github.com/reddoc/develop/wiki/DOC-GOAL-Datatypes-in-Red-and-Red-System)
 * [DOC GOAL Document LibRed](https://github.com/reddoc/develop/wiki/DOC-GOAL-Document-LibRed)
 * [DOC GOAL Document Red Bindings](https://github.com/reddoc/develop/wiki/DOC-GOAL-Document-various-bindings-for-Red)
