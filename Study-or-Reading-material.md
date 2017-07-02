@@ -27,4 +27,5 @@ Here is a list of references that might be helpful.
 ### [Nextstep documentation on Mach-O](http://www.cilinder.be/docs/next/NeXTStep/3.3/nd/DevTools/14_MachO/MachO.htmld/index.html)
 * Also saved locally
 
+### [Long list of links for learning x86 (+64bit)](https://stackoverflow.com/tags/x86/info)
 
